@@ -1,23 +1,33 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import Card from "./components/Card";
+import products from "./products"; // ✅ import array
+import "./App.css";
+
+const firstName = "Oussama";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          gap: "40px",
+          flexWrap: "wrap",
+          padding: "40px",
+        }}
+      >
+        {products.map((product, index) => (
+          <Card key={index} product={product} />
+        ))}
+      </div>
+
+      {/* Moving ticker */}
+      <div className="ticker-container">
+        <div className="ticker-text">
+          {firstName ? `Hello, ${firstName}!` : "Hello, there!"}
+        </div>
+      </div>
     </div>
   );
 }
